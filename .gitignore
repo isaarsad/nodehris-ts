@@ -1,0 +1,9 @@
+node_modules
+logs
+coverage
+.idea
+.vscode
+.env*
+*.pem
+docker-compose.override.yml
+.git
