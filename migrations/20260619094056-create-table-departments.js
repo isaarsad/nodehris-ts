@@ -4,6 +4,8 @@
 /** @type {import('sequelize-cli').Migration} */
 export default {
   async up(queryInterface, Sequelize) {
+    await queryInterface.sequelize.query('CREATE EXTENSION IF NOT EXISTS citext;');
+
     await queryInterface.createTable('departments', {
       id: {
         type: Sequelize.UUID,
@@ -11,7 +13,7 @@ export default {
         allowNull: false,
       },
       name: {
-        type: Sequelize.STRING(100),
+        type: Sequelize.CITEXT,
         allowNull: false,
         unique: true,
       },

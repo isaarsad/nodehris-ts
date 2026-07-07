@@ -5,15 +5,17 @@ export interface DepartmentRepository {
 
   findById(id: string): Promise<Department | null>;
 
-  findByCode(code: string): Promise<Department | null>;
-
   findByParentId(parentDepartmentId: string): Promise<Department[]>;
 
-  findAll(isActive?: boolean): Promise<Department[]>;
+  findActive(): Promise<Department[]>;
+
+  findAll(): Promise<Department[]>;
 
   existById(id: string): Promise<boolean>;
 
+  existByName(name: string): Promise<boolean>;
+
   existByCode(code: string): Promise<boolean>;
 
-  delete(id: string): Promise<void>;
+  deactivate(id: string): Promise<void>;
 }

@@ -1,5 +1,4 @@
 import { createLogger, format, transports, Logger as WinstonInstance } from 'winston';
-import DailyRotateFile from 'winston-daily-rotate-file';
 import { ILogger } from '../../Commons/logger/ILogger.js';
 
 export class WinstonLogger implements ILogger {
@@ -12,31 +11,11 @@ export class WinstonLogger implements ILogger {
         format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
         format.errors({ stack: true }),
         format.json(),
+        format.colorize(),
+        format.simple(),
       ),
-      transports: [
-        new DailyRotateFile({
-          filename: 'logs/error-%DATE%.log',
-          datePattern: 'YYYY-MM-DD',
-          level: 'error',
-          maxFiles: '14d',
-          maxSize: '10m',
-        }),
-        new DailyRotateFile({
-          filename: 'logs/combined-%DATE%.log',
-          datePattern: 'YYYY-MM-DD',
-          maxFiles: '14d',
-          maxSize: '10m',
-        }),
-      ],
+      transports: [new transports.Console()],
     });
-
-    if (process.env.NODE_ENV !== 'production') {
-      this.logger.add(
-        new transports.Console({
-          format: format.combine(format.colorize(), format.simple()),
-        }),
-      );
-    }
   }
 
   info(message: string, meta?: unknown): void {
@@ -50,4 +29,10 @@ export class WinstonLogger implements ILogger {
   warn(message: string, meta?: unknown): void {
     this.logger.warn(message, meta);
   }
+
+  debug(message: string, meta?: unknown): void {
+    this.logger.debug(message, meta);
+  }
 }
+
+export const logger: ILogger = new WinstonLogger();
